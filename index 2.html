@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সূরাতুল ফাতিহা — ইন্টারেক্টিভ কুইজ</title>
+<style>
+:root{--bg:#faf8f3;--fg:#1d2a24;--card:#fff;--mu:#6b7770;--ac:#1f6b4f;--ok:#1f7a4d;--okb:#dff3e7;--no:#b3261e;--nob:#fbe3e1;--bd:#d9d6cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--fg:#e8efe9;--card:#1b231f;--mu:#9aa89f;--ac:#4cc08f;--ok:#6fdc9f;--okb:#1d3a2b;--no:#ff8a80;--nob:#3d1f1d;--bd:#33403a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;line-height:1.6}
+.w{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:4px 0 2px}.sub{color:var(--mu);font-size:.85rem;margin-bottom:12px}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.tag{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:99px;background:var(--ac);color:#fff;margin-bottom:8px}
+.sc{background:var(--bg);border-left:4px solid var(--ac);padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.95rem}
+.q{font-weight:600;margin:8px 0 12px}
+.o{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.o.sel{border-color:var(--ac)}.o.ok{background:var(--okb);border-color:var(--ok)}.o.no{background:var(--nob);border-color:var(--no)}.o:disabled{cursor:default;opacity:1}
+.ex{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.9rem}
+.b{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 20px;margin-top:12px;cursor:pointer}
+.b[disabled]{opacity:.4}.big{font-size:2.2rem;font-weight:700;text-align:center;color:var(--ac)}.c{text-align:center}
+</style></head><body><div class="w">
+<h1>সূরাতুল ফাতিহা — কুইজ</h1><div class="sub">AMAU Academy · তাফসীর কোর্স</div>
+<div class="bar"><i id="p"></i></div><div id="m"></div></div>
+<script>
+var Q=[
+{t:"mcq",q:"নামাজে সূরাতুল ফাতিহার অবস্থান কী?",o:["শর্ত","রুকন","মুস্তাহাব","মুবাহ"],a:[1],e:"ফাতিহা নামাজের রুকন। রুকন বাদ পড়লে নামাজ হয় না।"},
+{t:"mcq",q:"‘উম্মুল কুরআন’ নামে ‘উম্ম’ বলতে কী বোঝানো হয়েছে?",o:["মা","যাকে কেন্দ্র করে সবকিছু ঘনীভূত হয়","সর্বশেষ সূরা","সবচেয়ে ছোট সূরা"],a:[1],e:"সেনাবাহিনীর পতাকার মতো — পুরো কুরআনের সারসংক্ষেপ এই সূরায় একত্র হয়েছে।"},
+{t:"mcq",q:"হাদীসে কুদসী অনুযায়ী ফাতিহার শেষ তিন আয়াত কার জন্য?",o:["আল্লাহর জন্য","বান্দার জন্য","ফেরেশতাদের জন্য","শুধু নবীদের জন্য"],a:[1],e:"প্রথম তিন আয়াত আল্লাহর, চতুর্থ আয়াত যৌথ, শেষ তিন আয়াত বান্দার (দু‘আ)।"},
+{t:"mcq",q:"আর-রাহমান ও আর-রাহীমের সঠিক পার্থক্য কোনটি?",o:["রাহমান কর্মগত, রাহীম সত্তাগত","রাহমান — রহমতে পরিপূর্ণ (সত্তাগত); রাহীম — রহমত বিতরণকারী (কর্মগত)","দুটিই একই অর্থ","রাহমান শুধু মুমিনদের জন্য"],a:[1],e:"রাহমান আল্লাহর গুণ, রাহীম তাঁর কাজ; রাহীম বিশেষভাবে মুমিনদের জন্য।"},
+{t:"mcq",q:"‘ইয়্যাকা না‘বুদু’-তে ‘ইয়্যাকা’ আগে আসায় কী বোঝায়?",o:["তাকীদ ছাড়া কিছু নয়","হাসর — একমাত্র তোমারই ইবাদত, আর কারও নয়","ইবাদত গুরুত্বহীন","প্রশ্ন"],a:[1],e:"অবজেক্ট ক্রিয়ার আগে এলে সীমাবদ্ধকরণ (হাসর) বোঝায়।"},
+{t:"mcq",q:"ইবাদত কবুলের দুটি শর্ত কী?",o:["নিয়ত ও ওযু","ইখলাস ও মুতাবাআতুর রাসূল","জামাআত ও সময়","জ্ঞান ও সম্পদ"],a:[1],e:"একমাত্র আল্লাহর জন্য করা (ইখলাস) এবং রাসূল ﷺ-এর পদ্ধতি অনুসরণ।"},
+{t:"scn",s:"এক ব্যক্তি নামাজে ‘আলহামদুলিল্লাহ’-র বড় হা (ح)-এর জায়গায় ছোট হা (ه) পড়ে।",q:"তার নামাজের হুকুম কী?",o:["নামাজ হবে — এটি ছোট ভুল","নামাজ হবে না — অক্ষর বদলে অর্থ বদলেছে (লাহনে জলী)","শুধু সাওয়াব কমবে","শুধু জামাআতে সমস্যা"],a:[1],e:"অক্ষর পাল্টে ফেলা মেজর ভুল; এতে অর্থ বদলে যায়, তাই নামাজ হয় না।"},
+{t:"scn",s:"একজন নামাজি, বাহ্যিকভাবে ধার্মিক। কিন্তু বিপদে সে মাজারে গিয়ে মৃত বুযুর্গকে বলে, ‘আমাকে সাহায্য করুন।’",q:"এটি ফাতিহার কোন অংশের শিক্ষার বিপরীত?",o:["মালিকি ইয়াউমিদ্দীন","ইয়্যাকা নাস্তাঈন — একমাত্র আল্লাহর কাছে সাহায্য চাওয়া","ইহদিনাস সিরাতাল মুস্তাকীম","আলহামদুলিল্লাহ"],a:[1],e:"সবচেয়ে বেশি শিরক হয় সাহায্য প্রার্থনার মাধ্যমে, তাই আল্লাহ আলাদা করে বলে দিয়েছেন।"},
+{t:"scn",s:"রহিম ভালো থাকলেও ‘আলহামদুলিল্লাহ’ বলে, খারাপ থাকলেও বলে। মেডিকেলে চান্স পেয়ে সে আল্লাহর কাছে কৃতজ্ঞতা জানায়।",q:"প্রথমটি ও দ্বিতীয়টি যথাক্রমে কী?",o:["শুকর, হামদ","হামদ, শুকর","দুটিই হামদ","দুটিই শুকর"],a:[1],e:"হামদ সর্বাবস্থায় প্রশংসা; শুকর নির্দিষ্ট নিয়ামতের জবাবে কৃতজ্ঞতা।"},
+{t:"scn",s:"দুজনের একজন সত্য জেনেও তা ত্যাগ করেছে; অন্যজন অজ্ঞতা ও বিভ্রান্তির কারণে সত্য ছেড়ে ভ্রান্ত পথে গেছে।",q:"ইমাম আস-সা‘দীর ব্যাখ্যায় কে কোন দল?",o:["প্রথমজন দাল্লীন, দ্বিতীয়জন মাগদূব","প্রথমজন মাগদূব, দ্বিতীয়জন দাল্লীন","দুজনই মাগদূব","দুজনই দাল্লীন"],a:[1],e:"মাগদূব — জেনে ত্যাগকারী (যেমন ইহুদিরা); দাল্লীন — অজ্ঞতায় ভ্রান্ত (যেমন নাসারা)।"},
+{t:"scn",s:"রাসূল ﷺ চাচা আবু তালিবকে ভালোবাসতেন এবং সত্যের পথ দেখিয়েছিলেন, কিন্তু আবু তালিব ঈমান আনেননি।",q:"রাসূল ﷺ কোন ধরনের হিদায়াত দিতে পারেননি?",o:["দালালা ও ইরশাদ (পথ দেখানো)","তাওফীকের হিদায়াত","দুটিই","কোনোটিই নয়"],a:[1],e:"পথ দেখানোর হিদায়াত মানুষ দিতে পারে; তাওফীক দেওয়ার হিদায়াত শুধু আল্লাহর কাছে (কাসাস ২৮:৫৬)।"},
+{t:"multi",q:"নিচের কোনগুলো সূরাতুল ফাতিহার নাম? (একাধিক উত্তর)",o:["ফাতিহাতুল কিতাব","আস-সাবউল মাসানী","আল-বারাআত","আস-সালাত"],a:[0,1,3],e:"‘আল-বারাআত’ সূরা তাওবার আরেক নাম। বাকি তিনটি ফাতিহার নাম।"},
+{t:"multi",q:"প্রথম তিন আয়াত আল্লাহর প্রতি কোন কোন অনুভূতি জাগায়? (একাধিক উত্তর)",o:["মুহাব্বাত (ভালোবাসা)","রাজা (আশা)","খাউফ (ভয়)","হিংসা"],a:[0,1,2],e:"ইবনুল কাইয়্যিম (রহ.): ভালোবাসা পাখির মাথা, ভয় ও আশা দুই ডানা।"},
+{t:"multi",q:"নিচের কোনগুলো ‘অন্তরের আমল’-এর উদাহরণ? (একাধিক উত্তর)",o:["ভালোবাসা","ভয়","আশা","যিকির"],a:[0,1,2],e:"যিকির জিহ্বার আমল; নামাজ-রোজা অঙ্গ-প্রত্যঙ্গের আমল।"},
+{t:"multi",q:"সরল পথের উপমায় কোন মিলগুলো সঠিক? (একাধিক উত্তর)",o:["দুই প্রাচীর = আল্লাহর সীমারেখা","খোলা দরজা = আল্লাহর নিষিদ্ধ বিষয়","প্রবেশমুখের আহ্বানকারী = কুরআন","ওপর থেকে ডাকা = জিবরীল (আ.)-এর সতর্কবার্তা"],a:[0,1,2],e:"ওপর থেকে ডাকা হলো প্রতিটি মুসলিমের অন্তরে আল্লাহর উপদেশ (বিবেকের ডাক)।"}
+];
+var T={mcq:"এমসিকিউ",scn:"সিনারিও",multi:"মাল্টিপল আন্সার"};
+var i=0,sc=0,sel=[],done=false,M=document.getElementById("m");
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function eq(a,b){return a.length==b.length&&a.every(function(x){return b.indexOf(x)>-1})}
+function show(){
+ if(i>=Q.length){fin();return}
+ var q=Q[i];sel=[];done=false;
+ document.getElementById("p").style.width=(i/Q.length*100)+"%";
+ var h='<div class="card"><span class="tag">'+T[q.t]+' · '+bn(i+1)+'/'+bn(Q.length)+'</span>';
+ if(q.s)h+='<div class="sc">'+q.s+'</div>';
+ h+='<div class="q">'+q.q+'</div>';
+ q.o.forEach(function(o,k){h+='<button class="o" data-k="'+k+'">'+o+'</button>'});
+ h+='<div id="x"></div></div>';
+ M.innerHTML=h;
+ if(q.t=="multi")document.getElementById("x").innerHTML='<button class="b" id="ck" disabled>উত্তর যাচাই করো</button>';
+ M.querySelectorAll(".o").forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
+ var ck=document.getElementById("ck");if(ck)ck.onclick=check;
+}
+function pick(k){
+ if(done)return;var q=Q[i];
+ if(q.t=="multi"){var p=sel.indexOf(k);if(p>-1)sel.splice(p,1);else sel.push(k);
+  M.querySelectorAll(".o").forEach(function(b,n){b.classList.toggle("sel",sel.indexOf(n)>-1)});
+  document.getElementById("ck").disabled=!sel.length}
+ else{sel=[k];check()}
+}
+function check(){
+ done=true;var q=Q[i],good=eq(sel,q.a);if(good)sc++;
+ M.querySelectorAll(".o").forEach(function(b,n){b.disabled=true;
+  if(q.a.indexOf(n)>-1)b.classList.add("ok");else if(sel.indexOf(n)>-1)b.classList.add("no")});
+ document.getElementById("x").innerHTML='<div class="ex"><b>'+(good?"✅ সঠিক!":"❌ ভুল।")+'</b> '+q.e+'</div><button class="b" id="nx">'+(i==Q.length-1?"ফলাফল দেখো":"পরের প্রশ্ন")+'</button>';
+ document.getElementById("nx").onclick=function(){i++;show()};
+}
+function fin(){
+ document.getElementById("p").style.width="100%";
+ var r=sc/Q.length,msg=r>=.8?"মাশাআল্লাহ! চমৎকার।":r>=.5?"ভালো হয়েছে — নোটটি আরেকবার দেখে নাও।":"নোটটি আবার পড়ে চেষ্টা করো।";
+ M.innerHTML='<div class="card c"><div class="big">'+bn(sc)+' / '+bn(Q.length)+'</div><p>'+msg+'</p><button class="b" id="rt">আবার শুরু করো</button></div>';
+ document.getElementById("rt").onclick=function(){i=0;sc=0;show()};
+}
+show();
+</script></body></html>
